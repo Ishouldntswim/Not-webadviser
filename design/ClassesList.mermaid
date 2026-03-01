@@ -1,0 +1,21 @@
+classDiagram
+    class Course {
+        - Long id
+        - String title
+        - String instructor
+        + Course(Long id, String title, String instructor)
+        + Long getId()
+        + String getTitle()
+        + String getInstructor()
+    }
+
+    class CourseService {
+        + List~Course~ getAllCourses()
+    }
+
+    class CourseController {
+        - CourseService courseService
+        + List~Course~ viewCourses()
+    }
+
+    CourseController --> CourseService : uses
